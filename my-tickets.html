@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tickets - Ticket Now</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="2"/>
+            </svg>
+            <span>Ticket Now</span>
+        </div>
+        <div class="nav-menu">
+            <a href="index.html" class="nav-link">Dashboard</a>
+            <a href="my-tickets.html" class="nav-link active">My Tickets</a>
+            <a href="create-ticket.html" class="nav-link">Create Ticket</a>
+            <a href="#" class="nav-link">Reports</a>
+        </div>
+        <div class="nav-user">
+            <span class="user-name">John Doe</span>
+            <div class="user-avatar">JD</div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Quick Actions</h3>
+                <button class="btn btn-primary" onclick="window.location.href='create-ticket.html'">
+                    <span>+</span> New Ticket
+                </button>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>Filters</h3>
+                <div class="filter-group">
+                    <label class="filter-item">
+                        <input type="checkbox" checked onchange="filterTickets()"> Open
+                        <span class="badge badge-open" id="openCount">0</span>
+                    </label>
+                    <label class="filter-item">
+                        <input type="checkbox" checked onchange="filterTickets()"> In Progress
+                        <span class="badge badge-progress" id="progressCount">0</span>
+                    </label>
+                    <label class="filter-item">
+                        <input type="checkbox" onchange="filterTickets()"> Resolved
+                        <span class="badge badge-resolved" id="resolvedCount">0</span>
+                    </label>
+                    <label class="filter-item">
+                        <input type="checkbox" onchange="filterTickets()"> Closed
+                        <span class="badge badge-closed" id="closedCount">0</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Priority</h3>
+                <div class="filter-group">
+                    <label class="filter-item">
+                        <input type="checkbox" onchange="filterTickets()"> Critical
+                    </label>
+                    <label class="filter-item">
+                        <input type="checkbox" onchange="filterTickets()"> High
+                    </label>
+                    <label class="filter-item">
+                        <input type="checkbox" onchange="filterTickets()"> Medium
+                    </label>
+                    <label class="filter-item">
+                        <input type="checkbox" onchange="filterTickets()"> Low
+                    </label>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Tickets Table -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>My Tickets</h2>
+                    <div class="table-actions">
+                        <input type="search" placeholder="Search tickets..." class="search-input" oninput="searchTickets(this.value)">
+                        <button class="btn btn-secondary">Export</button>
+                    </div>
+                </div>
+
+                <table class="tickets-table">
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Subject</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Assigned To</th>
+                            <th>Created</th>
+                            <th>Last Updated</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="myTicketsTableBody">
+                        <!-- Tickets will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Ticket Details Modal -->
+    <div id="ticketDetailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Ticket Details</h2>
+                <button class="close-btn" onclick="closeTicketDetailsModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="ticketDetailsBody">
+                <!-- Details will be populated by JavaScript -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeTicketDetailsModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="my-tickets.js"></script>
+</body>
+</html>
